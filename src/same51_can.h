@@ -82,6 +82,15 @@ public:
     */
 
     uint8_t begin(uint8_t idmodeset, uint32_t speedset, enum mcan_can_mode canmode);
+    // speedset: one of CAN_125K_500K .. CAN_1000K_5M (nominal/data pair)
+    uint8_t begin_fd(uint8_t idmodeset, uint32_t speedset, enum mcan_can_mode canmode);
+    // Any nominal / data bit rate pair, in bit/s
+    uint8_t begin_fd(uint8_t idmodeset, uint32_t nominal_bps, uint32_t data_bps, enum mcan_can_mode canmode);
+    // Sample points in per mille (e.g. 800 = 80%); call before begin().
+    // 0 keeps the defaults (80% nominal, 75% data phase).
+    void setSamplePoint(uint16_t nominal_pm, uint16_t data_pm = 0);
+    // Frequency of the CAN core clock chosen by begin(), in Hz
+    uint32_t canClockHz(void) const { return _clock_hz; }
     uint8_t init_Mask(uint8_t num, uint8_t ext, uint32_t ulData);              // Initilize Mask(s)
     uint8_t init_Mask(uint8_t num, uint32_t ulData);                          // Initilize Mask(s)
     uint8_t init_Filt(uint8_t num, uint8_t ext, uint32_t ulData);              // Initilize Filter(s)
@@ -89,6 +98,10 @@ public:
     uint8_t setMode(uint8_t opMode);                                        // Set operational mode
     uint8_t sendMsgBuf(uint32_t id, uint8_t ext, uint8_t len, uint8_t *buf);      // Send message to transmit buffer
     uint8_t sendMsgBuf(uint32_t id, uint8_t len, uint8_t *buf);
+
+    uint8_t sendFdMsgBuf(uint32_t id, uint8_t ext, uint8_t len, uint8_t *buf);      // Send message to transmit buffer
+    uint8_t sendFdMsgBuf(uint32_t id, uint8_t len, uint8_t *buf);
+
     uint8_t readMsgBuf(uint32_t *id, uint8_t *ext, uint8_t *len, uint8_t *buf);
     uint8_t readMsgBuf(uint32_t *id, uint8_t *len, uint8_t *buf);
     uint8_t checkReceive(void);
@@ -113,7 +126,12 @@ private:
     uint8_t _cantx;
     uint8_t _canrx;
     uint8_t _group;
+    uint16_t _sp_pm = 0;
+    uint16_t _sp_fd_pm = 0;
+    uint32_t _clock_hz = 0;
 
+    uint8_t init(uint8_t idmodeset, uint32_t nominal_bps, uint32_t data_bps,
+                 enum mcan_can_mode canmode, bool fd);
 };
 
 

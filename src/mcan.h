@@ -59,6 +59,7 @@ Atmel's SAMC21 register definition include files have a different and peculiar s
 
 /* MCAN-related #defines missing from the SAMC21 peripheral definitions */
 #include "mcan_helper.h"
+#include "mcan_timing.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -89,7 +90,7 @@ extern "C" {
         (b) = _swp; } while (0)
 
 
-
+extern unsigned char flg_fd;
 /*----------------------------------------------------------------------------
  *         Definitions
  *----------------------------------------------------------------------------*/
@@ -156,6 +157,8 @@ struct mcan_config {
 
     uint32_t bit_rate;            /* requested CAN bit rate in CAN mode,
                                    * in bps */
+
+    uint16_t quanta_prescale;     /* Gclk divider for standard rate mode (1..512) */
     uint16_t quanta_before_sp;    /* duration of the time segment before the
                                    * sample point (Sync_Seg + Prop_Seg +
                                    * Phase_Seg1), while in CAN mode,
@@ -166,6 +169,7 @@ struct mcan_config {
 
     uint32_t bit_rate_fd;         /* requested CAN bit rate in fast CAN FD
                                    * mode, in bps */
+    uint8_t quanta_prescale_fd;   /* Gclk divider for FD Bit Rate Switching */
     uint8_t quanta_before_sp_fd;  /* duration of the time segment before the
                                    * sample point (Sync_Seg + Prop_Seg +
                                    * Phase_Seg1), while in fast CAN FD mode,
@@ -181,7 +185,21 @@ struct mcan_config {
     uint8_t quanta_sync_jump_fd;  /* duration of a (re)synchronization jump,
                                    * while in fast CAN FD mode, expressed in
                                    * CAN time quanta */
+
+    /* Bit timing is calculated from the fields below unless quanta_prescale
+     * (nominal) or quanta_prescale_fd (data phase) is non-zero, in which case
+     * the quanta_* fields of that phase are used as given. */
+    uint32_t clock_hz;            /* frequency of the CAN core clock (GCLK) */
+    uint16_t sample_point_pm;     /* nominal sample point, per mille;
+                                   * 0 = MCAN_DEFAULT_SAMPLE_POINT_PM */
+    uint16_t sample_point_fd_pm;  /* data phase sample point, per mille;
+                                   * 0 = MCAN_DEFAULT_SAMPLE_POINT_FD_PM */
 };
+
+/* Defaults leave oscillator tolerance for the crystal-less CANBed M4:
+ * with SJW = Phase_Seg2, tolerance is about (1 - SP) / 26. */
+#define MCAN_DEFAULT_SAMPLE_POINT_PM     800
+#define MCAN_DEFAULT_SAMPLE_POINT_FD_PM  750
 
 /* This structure is private to the MCAN Driver.
  * Allocate it but ignore its members. */
@@ -194,6 +212,8 @@ struct mcan_set {
     uint32_t *ram_array_rx;
     uint32_t *ram_fifo_tx_evt;
     uint32_t *ram_array_tx;
+    struct mcan_bit_timing timing;     /* nominal timing in use */
+    struct mcan_bit_timing timing_fd;  /* data phase timing in use (FD only) */
 };
 
 /*----------------------------------------------------------------------------
@@ -386,7 +406,7 @@ void mcan_send_tx_buffer(struct mcan_set *set, uint8_t buf_idx);
  * \return Index of the assigned transmit buffer, part of the FIFO / queue.
  * Or 0xff if the TX FIFO / queue was full, or an error occurred.
  */
-uint8_t mcan_enqueue_outgoing_msg(struct mcan_set *set, uint32_t id,
+uint8_t mcan_enqueue_outgoing_msg(unsigned char fdf, struct mcan_set *set, uint32_t id,
                                   uint8_t len, const uint8_t *data);
 
 /**

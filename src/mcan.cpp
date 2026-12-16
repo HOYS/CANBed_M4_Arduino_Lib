@@ -50,16 +50,9 @@ Atmel's SAMC21 register definition include files have a different and peculiar s
  *----------------------------------------------------------------------------*/
 #include <sam.h>
 #include <stdbool.h>
-#include <Arduino.h>
+#include "Arduino.h"
 #include "mcan.h"
 //#include "pmc.h"
-
-#define __SYSTEM_CLOCK (48000000)
-
-#define DIV_ROUND(a, b) (((a) + (b) / 2) / (b))
-#define DIV_ROUND_UP(a, b) (((a) + (b)-1) / (b))
-
-#define pmc_get_gck_clock(id) __SYSTEM_CLOCK
 
 #include <assert.h>
 #include <string.h>
@@ -198,6 +191,23 @@ bool mcan_configure_msg_ram(const struct mcan_config *cfg, uint32_t *size)
 	return configure_ram(&tmp_set, cfg, size);
 }
 
+/* Bit timing for one phase: calculated from the clock and sample point, or
+ * taken from the manual quanta_* fields when prescale is non-zero
+ * (before_sp includes Sync_Seg, as in the original driver). */
+static bool resolve_timing(uint32_t clock_hz, uint32_t rate, uint16_t sp_pm,
+                           uint16_t default_sp_pm, const struct mcan_timing_limits *lim,
+                           uint16_t prescale, uint16_t before_sp, uint8_t after_sp,
+                           uint8_t sync_jump, struct mcan_bit_timing *t)
+{
+	if (prescale == 0)
+		return mcan_calc_bit_timing(clock_hz, rate, sp_pm ? sp_pm : default_sp_pm, lim, t);
+	if (before_sp < 1)
+		return false;
+	return mcan_bit_timing_from_quanta(clock_hz, rate, prescale, before_sp - 1,
+	                                   after_sp, sync_jump, lim, t);
+}
+
+unsigned char flg_fd = 0;
 uint8_t mcan_initialize(struct mcan_set *set, const struct mcan_config *cfg)
 {
 	assert(set);
@@ -207,7 +217,7 @@ uint8_t mcan_initialize(struct mcan_set *set, const struct mcan_config *cfg)
 
 	Can *mcan = cfg->regs;
 	uint32_t *element = NULL, *elem_end = NULL;
-	uint32_t freq, regVal32;
+	uint32_t regVal32;
 	enum mcan_dlc dlc;
 
 	memset(set, 0, sizeof(*set));
@@ -241,55 +251,47 @@ uint8_t mcan_initialize(struct mcan_set *set, const struct mcan_config *cfg)
 	/* Clear all interrupt flags */
 	mcan->IR.reg = 0xFFCFFFFF;
 
-	/* Configure CAN bit timing */
-	if (cfg->bit_rate == 0
-	    || cfg->quanta_before_sp < 3 || cfg->quanta_before_sp > 257
-	    || cfg->quanta_after_sp < 1 || cfg->quanta_after_sp > 128
-	    || cfg->quanta_sync_jump < 1 || cfg->quanta_sync_jump > 128)
+	/* Configure nominal bit timing */
+	if (cfg->bit_rate == 0 || cfg->clock_hz == 0)
 		return 2;
-	/* Retrieve the frequency of the CAN core clock i.e. the Generated Clock */
-	freq = pmc_get_gck_clock(cfg->id);
-	/* Compute the Nominal Baud Rate Prescaler */
-	regVal32 = ROUND_INT_DIV(freq, cfg->bit_rate
-	    * (cfg->quanta_before_sp + cfg->quanta_after_sp));
-	if (regVal32 < 1 || regVal32 > 512)
+	if (!resolve_timing(cfg->clock_hz, cfg->bit_rate, cfg->sample_point_pm,
+	                    MCAN_DEFAULT_SAMPLE_POINT_PM, &MCAN_NOMINAL_LIMITS,
+	                    cfg->quanta_prescale, cfg->quanta_before_sp,
+	                    cfg->quanta_after_sp, cfg->quanta_sync_jump,
+	                    &set->timing))
 		return 3;
+	mcan->NBTP.reg = CAN_NBTP_NBRP(set->timing.brp - 1)
+	    | CAN_NBTP_NTSEG1(set->timing.tseg1 - 1)
+	    | CAN_NBTP_NTSEG2(set->timing.tseg2 - 1)
+	    | CAN_NBTP_NSJW(set->timing.sjw - 1);
 
-	//compute_nbtp
-	uint32_t clocks_per_bit = DIV_ROUND(freq, cfg->bit_rate);
-	uint32_t clocks_to_sample = DIV_ROUND(clocks_per_bit * 7, 8);
-	uint32_t clocks_after_sample = clocks_per_bit - clocks_to_sample;
-	uint32_t divisor = max(DIV_ROUND_UP(clocks_to_sample, 256),
-							DIV_ROUND_UP(clocks_after_sample, 128));
+	if (flg_fd) {
+		/* Configure data phase (fast CAN FD) bit timing */
+		if (cfg->bit_rate_fd < cfg->bit_rate)
+			return 4;
+		if (!resolve_timing(cfg->clock_hz, cfg->bit_rate_fd, cfg->sample_point_fd_pm,
+		                    MCAN_DEFAULT_SAMPLE_POINT_FD_PM, &MCAN_DATA_LIMITS,
+		                    cfg->quanta_prescale_fd, cfg->quanta_before_sp_fd,
+		                    cfg->quanta_after_sp_fd, cfg->quanta_sync_jump_fd,
+		                    &set->timing_fd))
+			return 5;
+		regVal32 = CAN_DBTP_DBRP(set->timing_fd.brp - 1)
+		    | CAN_DBTP_DTSEG1(set->timing_fd.tseg1 - 1)
+		    | CAN_DBTP_DTSEG2(set->timing_fd.tseg2 - 1)
+		    | CAN_DBTP_DSJW(set->timing_fd.sjw - 1);
+		/* Transmitter delay compensation: above 1 Mbit/s the transceiver
+		 * loop delay becomes a large part of the bit, so sample our own
+		 * transmitted bits at measured delay + offset to the sample point. */
+		uint32_t tdco = (uint32_t)set->timing_fd.brp * (1u + set->timing_fd.tseg1);
+		if (cfg->bit_rate_fd > 1000000 && tdco <= 127) {
+			regVal32 |= CAN_DBTP_TDC;
+			mcan->TDCR.reg = CAN_TDCR_TDCO(tdco) | CAN_TDCR_TDCF(0);
+		} else {
+			mcan->TDCR.reg = 0;
+		}
+		mcan->DBTP.reg = regVal32;
+	}
 
-	uint32_t NTSEG1 = DIV_ROUND(clocks_to_sample, divisor) - 2;
-	uint32_t NTSEG2 = DIV_ROUND(clocks_after_sample, divisor) - 1;
-	uint32_t NBRP = divisor - 1;
-	uint32_t NSJW = DIV_ROUND(clocks_after_sample, divisor * 4);
-	/* Apply bit timing configuration */
-	mcan->NBTP.reg = CAN_NBTP_NBRP(NBRP)
-	    | CAN_NBTP_NTSEG1(NTSEG1)
-	    | CAN_NBTP_NTSEG2(NTSEG2)
-	    | CAN_NBTP_NSJW(NSJW);
-        
-
-	/* Configure fast CAN FD bit timing */
-	if (cfg->bit_rate_fd < cfg->bit_rate
-	    || cfg->quanta_before_sp_fd < 3 || cfg->quanta_before_sp_fd > 33
-	    || cfg->quanta_after_sp_fd < 1 || cfg->quanta_after_sp_fd > 16
-	    || cfg->quanta_sync_jump_fd < 1 || cfg->quanta_sync_jump_fd > 8)
-		return 4;
-	/* Compute the Fast Baud Rate Prescaler */
-	regVal32 = ROUND_INT_DIV(freq, cfg->bit_rate_fd
-	    * (cfg->quanta_before_sp_fd + cfg->quanta_after_sp_fd));
-	if (regVal32 < 1 || regVal32 > 32)
-		return 5;
-	/* Apply bit timing configuration */
-	mcan->DBTP.reg = CAN_DBTP_DBRP(regVal32 - 1)
-	    | CAN_DBTP_DTSEG1(cfg->quanta_before_sp_fd - 1 - 1)
-	    | CAN_DBTP_DTSEG2(cfg->quanta_after_sp_fd - 1)
-	    | CAN_DBTP_DSJW(cfg->quanta_sync_jump_fd - 1);
-        
 	/* Configure Message RAM starting addresses and element count */
 	/* 11-bit Message ID Rx Filters */
 	mcan->SIDFC.reg =
@@ -529,7 +531,7 @@ void mcan_send_tx_buffer(struct mcan_set *set, uint8_t buf_idx)
 		mcan->TXBAR.reg = (1 << buf_idx);
 }
 
-uint8_t mcan_enqueue_outgoing_msg(struct mcan_set *set, uint32_t id,
+uint8_t mcan_enqueue_outgoing_msg(unsigned char fdf, struct mcan_set *set, uint32_t id,
 			          uint8_t len, const uint8_t *data)
 {
 	assert(len <= set->cfg.buf_size_tx);
@@ -556,7 +558,9 @@ uint8_t mcan_enqueue_outgoing_msg(struct mcan_set *set, uint32_t id,
 		*pThisTxBuf++ = MCAN_RAM_BUF_ID_STD(id);
 	val = MCAN_RAM_BUF_MM(0) | MCAN_RAM_BUF_DLC((uint32_t)dlc);
 	if (mode == MCAN_MODE_EXT_LEN_CONST_RATE)
-		val |= MCAN_RAM_BUF_FDF;
+    {
+		if(flg_fd)val |= MCAN_RAM_BUF_FDF;
+    }
 	else if (mode == MCAN_MODE_EXT_LEN_DUAL_RATE)
 		val |= MCAN_RAM_BUF_FDF | MCAN_RAM_BUF_BRS;
 	*pThisTxBuf++ = val;
