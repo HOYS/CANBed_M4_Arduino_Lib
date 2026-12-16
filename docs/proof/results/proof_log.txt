@@ -1,0 +1,212 @@
+# proof.py run, 2026-12-15 22:16
+# scope: SDS1204X-E   burst: 2000 frames
+
+== classic_125k
+PCAN clock 80 MHz, nominal brp/tseg1/tseg2/sjw 2/255/64/64, data 2/29/10/10
+board: begin -> CAN_OK
+board: clock_hz=100000000
+board: NBTP=0x4E039E27 DBTP=0x800A33 TDCR=0xC00 CCCR=0x1000
+board: nominal: brp=4 tseg1=159 tseg2=40 sjw=40 actual=125000 err_ppm=0 sp_pm=800 tol_ppm=7812
+scope: 3500000 points at 500 MSa/s, 322 edges, 7 whole frames
+scope: screenshot nominal at 10 us/div, cursors 12 bits apart. Scope readout dX = 95.600 us -> 125523 bit/s (edges from the waveform: 95.6357 us)
+pcan: payload 0x55: spacing 892.8734 us (112 bits), 454.5343 us (57 bits, payload 0x04) -> 125474 bit/s, ACK delay 256 ns
+pcan: payload 0x33: spacing 892.8577 us (112 bits), 470.4677 us (59 bits, payload 0x01) -> 125476 bit/s, ACK delay 260 ns
+pcan: payload 0x66: spacing 892.9420 us (112 bits), 454.6313 us (57 bits, payload 0x02) -> 125482 bit/s, ACK delay 382 ns
+pcan: payload 0x5A: spacing 885.1141 us (111 bits), 454.6098 us (57 bits, payload 0x04) -> 125434 bit/s, ACK delay 189 ns
+pcan: payload 0x35: spacing 901.0530 us (113 bits), 454.6668 us (57 bits, payload 0x18) -> 125452 bit/s, ACK delay 309 ns
+pcan: payload 0x56: spacing 893.0265 us (112 bits), 470.5298 us (59 bits, payload 0x01) -> 125445 bit/s, ACK delay 203 ns
+board: PSR=0x708 LEC=0 ACT=1 EP=0 BO=0 ECR=0x0 TEC=0 REC=0 CEL=0
+nominal: scope 125480.9 bit/s (+3847 ppm, 669 bits)   pcan 125460.5 bit/s (+3684 ppm, spread 142 ppm)
+pcan error frames: 0
+
+== classic_250k
+PCAN clock 80 MHz, nominal brp/tseg1/tseg2/sjw 1/255/64/64, data 2/29/10/10
+board: begin -> CAN_OK
+board: clock_hz=100000000
+board: NBTP=0x4E019E27 DBTP=0x800A33 TDCR=0xC00 CCCR=0x1000
+board: nominal: brp=2 tseg1=159 tseg2=40 sjw=40 actual=250000 err_ppm=0 sp_pm=800 tol_ppm=7812
+scope: 3500000 points at 500 MSa/s, 645 edges, 14 whole frames
+scope: screenshot nominal at 5 us/div, cursors 12 bits apart. Scope readout dX = 47.800 us -> 251046 bit/s (edges from the waveform: 47.8131 us)
+pcan: payload 0x55: spacing 446.6033 us (112 bits), 227.4359 us (57 bits, payload 0x04) -> 250950 bit/s, ACK delay 299 ns
+pcan: payload 0x33: spacing 446.6416 us (112 bits), 235.4032 us (59 bits, payload 0x01) -> 250901 bit/s, ACK delay 251 ns
+pcan: payload 0x66: spacing 446.6086 us (112 bits), 227.4557 us (57 bits, payload 0x02) -> 250966 bit/s, ACK delay 334 ns
+pcan: payload 0x5A: spacing 442.6406 us (111 bits), 227.4587 us (57 bits, payload 0x04) -> 250950 bit/s, ACK delay 322 ns
+pcan: payload 0x35: spacing 450.6311 us (113 bits), 227.4842 us (57 bits, payload 0x18) -> 250956 bit/s, ACK delay 353 ns
+pcan: payload 0x56: spacing 446.6298 us (112 bits), 235.3897 us (59 bits, payload 0x01) -> 250899 bit/s, ACK delay 236 ns
+board: PSR=0x708 LEC=0 ACT=1 EP=0 BO=0 ECR=0x0 TEC=0 REC=0 CEL=0
+nominal: scope 250977.3 bit/s (+3909 ppm, 1358 bits)   pcan 250937.2 bit/s (+3749 ppm, spread 106 ppm)
+pcan error frames: 0
+
+== classic_500k
+PCAN clock 80 MHz, nominal brp/tseg1/tseg2/sjw 1/127/32/32, data 2/29/10/10
+board: begin -> CAN_OK
+board: clock_hz=100000000
+board: NBTP=0x4E009E27 DBTP=0x800A33 TDCR=0xC00 CCCR=0x1000
+board: nominal: brp=1 tseg1=159 tseg2=40 sjw=40 actual=500000 err_ppm=0 sp_pm=800 tol_ppm=7812
+scope: 3500000 points at 500 MSa/s, 1282 edges, 29 whole frames
+scope: screenshot nominal at 2 us/div, cursors 12 bits apart. Scope readout dX = 23.920 us -> 501672 bit/s (edges from the waveform: 23.9152 us)
+pcan: payload 0x55: spacing 223.3862 us (112 bits), 113.8544 us (57 bits, payload 0x04) -> 502137 bit/s, ACK delay 340 ns
+pcan: payload 0x33: spacing 223.4227 us (112 bits), 117.8219 us (59 bits, payload 0x01) -> 501890 bit/s, ACK delay 266 ns
+pcan: payload 0x66: spacing 223.3602 us (112 bits), 113.8509 us (57 bits, payload 0x02) -> 502241 bit/s, ACK delay 360 ns
+pcan: payload 0x5A: spacing 221.4177 us (111 bits), 113.8274 us (57 bits, payload 0x04) -> 501904 bit/s, ACK delay 260 ns
+pcan: payload 0x35: spacing 225.3687 us (113 bits), 113.8464 us (57 bits, payload 0x18) -> 502142 bit/s, ACK delay 333 ns
+pcan: payload 0x56: spacing 223.3822 us (112 bits), 117.8114 us (59 bits, payload 0x01) -> 502033 bit/s, ACK delay 289 ns
+board: PSR=0x708 LEC=0 ACT=1 EP=0 BO=0 ECR=0x0 TEC=0 REC=0 CEL=0
+nominal: scope 502027.9 bit/s (+4056 ppm, 2813 bits)   pcan 502057.8 bit/s (+4116 ppm, spread 257 ppm)
+pcan error frames: 0
+
+== classic_1M
+PCAN clock 80 MHz, nominal brp/tseg1/tseg2/sjw 1/63/16/16, data 2/29/10/10
+board: begin -> CAN_OK
+board: clock_hz=100000000
+board: NBTP=0x26004E13 DBTP=0x800A33 TDCR=0xC00 CCCR=0x1000
+board: nominal: brp=1 tseg1=79 tseg2=20 sjw=20 actual=1000000 err_ppm=0 sp_pm=800 tol_ppm=7812
+scope: 3500000 points at 500 MSa/s, 2560 edges, 58 whole frames
+scope: screenshot nominal at 1 us/div, cursors 12 bits apart. Scope readout dX = 11.960 us -> 1003344 bit/s (edges from the waveform: 11.9527 us)
+pcan: payload 0x55: spacing 111.7689 us (112 bits), 56.9795 us (57 bits, payload 0x04) -> 1003844 bit/s, ACK delay 198 ns
+pcan: payload 0x33: spacing 111.7709 us (112 bits), 58.9815 us (59 bits, payload 0x01) -> 1003990 bit/s, ACK delay 216 ns
+pcan: payload 0x66: spacing 111.7744 us (112 bits), 56.9820 us (57 bits, payload 0x02) -> 1003789 bit/s, ACK delay 197 ns
+pcan: payload 0x5A: spacing 110.7949 us (111 bits), 56.9820 us (57 bits, payload 0x04) -> 1003477 bit/s, ACK delay 179 ns
+pcan: payload 0x35: spacing 112.7449 us (113 bits), 56.9750 us (57 bits, payload 0x18) -> 1004126 bit/s, ACK delay 209 ns
+pcan: payload 0x56: spacing 111.7578 us (112 bits), 58.9770 us (59 bits, payload 0x01) -> 1004154 bit/s, ACK delay 221 ns
+board: PSR=0x708 LEC=0 ACT=1 EP=0 BO=0 ECR=0x0 TEC=0 REC=0 CEL=0
+nominal: scope 1003765.8 bit/s (+3766 ppm, 5626 bits)   pcan 1003896.5 bit/s (+3896 ppm, spread 230 ppm)
+pcan error frames: 0
+
+== fd_500k_2M
+PCAN clock 80 MHz, nominal brp/tseg1/tseg2/sjw 1/127/32/32, data 1/29/10/10
+board: begin -> CAN_OK
+board: clock_hz=100000000
+board: NBTP=0x4E009E27 DBTP=0x811155 TDCR=0x2600 CCCR=0x1300
+board: nominal: brp=1 tseg1=159 tseg2=40 sjw=40 actual=500000 err_ppm=0 sp_pm=800 tol_ppm=7812
+board: data: brp=2 tseg1=18 tseg2=6 sjw=6 actual=2000000 err_ppm=0 sp_pm=760 tol_ppm=9404
+scope: 3500000 points at 500 MSa/s, 4787 edges, 31 whole frames
+scope: screenshot nominal at 2 us/div, cursors 12 bits apart. Scope readout dX = 23.920 us -> 501672 bit/s (edges from the waveform: 23.9138 us)
+scope: screenshot data at 1 us/div, cursors 12 bits apart. Scope readout dX = 5.980 us -> 2006689 bit/s (edges from the waveform: 5.9757 us)
+pcan: payload 0x55: spacing 204.4692 us (32 bytes), 331.9655 us (64 bytes), 242.3567 us (32 bytes, extended id) -> nominal 501485, data 2007902 bit/s
+pcan: payload 0x33: spacing 204.4870 us (32 bytes), 331.9185 us (64 bytes), 242.3283 us (32 bytes, extended id) -> nominal 502096, data 2008923 bit/s
+pcan: payload 0x66: spacing 204.4867 us (32 bytes), 332.0285 us (64 bytes), 242.3432 us (32 bytes, extended id) -> nominal 501896, data 2007185 bit/s
+pcan: payload 0x5A: spacing 204.4842 us (32 bytes), 331.9770 us (64 bytes), 242.3472 us (32 bytes, extended id) -> nominal 501810, data 2007957 bit/s
+pcan: payload 0x35: spacing 204.4902 us (32 bytes), 331.9550 us (64 bytes), 242.3137 us (32 bytes, extended id) -> nominal 502334, data 2008399 bit/s
+pcan: payload 0x56: spacing 204.4027 us (32 bytes), 331.9925 us (64 bytes), 242.3438 us (32 bytes, extended id) -> nominal 500776, data 2006430 bit/s
+board: PSR=0x2D000F LEC=7 ACT=1 EP=0 BO=0 ECR=0x0 TEC=0 REC=0 CEL=0
+nominal: scope 501984.6 bit/s (+3969 ppm, 465 bits)   pcan 501733.0 bit/s (+3466 ppm, spread 1001 ppm)
+data:    scope 2007767.7 bit/s (+3884 ppm, 7936 bits)   pcan 2007799.5 bit/s (+3900 ppm, spread 404 ppm)
+pcan error frames: 0
+
+== fd_1M_2M5
+PCAN clock 80 MHz, nominal brp/tseg1/tseg2/sjw 1/63/16/16, data 1/23/8/8
+board: begin -> CAN_OK
+board: clock_hz=100000000
+board: NBTP=0x26004E13 DBTP=0x801C99 TDCR=0x1E00 CCCR=0x1300
+board: nominal: brp=1 tseg1=79 tseg2=20 sjw=20 actual=1000000 err_ppm=0 sp_pm=800 tol_ppm=7812
+board: data: brp=1 tseg1=29 tseg2=10 sjw=10 actual=2500000 err_ppm=0 sp_pm=750 tol_ppm=9803
+scope: 3500000 points at 500 MSa/s, 6669 edges, 44 whole frames
+scope: screenshot nominal at 1 us/div, cursors 12 bits apart. Scope readout dX = 11.960 us -> 1003344 bit/s (edges from the waveform: 11.9544 us)
+scope: screenshot data at 0.5 us/div, cursors 6 bits apart. Scope readout dX = 2.390 us -> 2510460 bit/s (edges from the waveform: 2.3904 us)
+pcan: payload 0x55: spacing 146.2451 us (32 bytes), 248.3087 us (64 bytes), 165.1846 us (32 bytes, extended id) -> nominal 1003196, data 2508242 bit/s
+pcan: payload 0x33: spacing 146.2331 us (32 bytes), 248.2618 us (64 bytes), 165.1826 us (32 bytes, extended id) -> nominal 1002666, data 2509099 bit/s
+pcan: payload 0x66: spacing 146.2516 us (32 bytes), 248.2231 us (64 bytes), 165.1702 us (32 bytes, extended id) -> nominal 1004306, data 2510506 bit/s
+pcan: payload 0x5A: spacing 146.2581 us (32 bytes), 248.3042 us (64 bytes), 165.2016 us (32 bytes, extended id) -> nominal 1002984, data 2508672 bit/s
+pcan: payload 0x35: spacing 146.1981 us (32 bytes), 248.2668 us (64 bytes), 165.1731 us (32 bytes, extended id) -> nominal 1001318, data 2508115 bit/s
+pcan: payload 0x56: spacing 146.2336 us (32 bytes), 248.2556 us (64 bytes), 165.1942 us (32 bytes, extended id) -> nominal 1002079, data 2509262 bit/s
+board: PSR=0x25000F LEC=7 ACT=1 EP=0 BO=0 ECR=0x0 TEC=0 REC=0 CEL=0
+nominal: scope 1003758.1 bit/s (+3758 ppm, 660 bits)   pcan 1002758.2 bit/s (+2758 ppm, spread 929 ppm)
+data:    scope 2509483.1 bit/s (+3793 ppm, 11264 bits)   pcan 2508982.8 bit/s (+3593 ppm, spread 319 ppm)
+pcan error frames: 0
+
+== fd_1M_4M
+PCAN clock 80 MHz, nominal brp/tseg1/tseg2/sjw 1/63/16/16, data 1/14/5/5
+board: begin -> CAN_OK
+board: clock_hz=100000000
+board: NBTP=0x26004E13 DBTP=0x801155 TDCR=0x1300 CCCR=0x1300
+board: nominal: brp=1 tseg1=79 tseg2=20 sjw=20 actual=1000000 err_ppm=0 sp_pm=800 tol_ppm=7812
+board: data: brp=1 tseg1=18 tseg2=6 sjw=6 actual=4000000 err_ppm=0 sp_pm=760 tol_ppm=9404
+scope: 3500000 points at 500 MSa/s, 9531 edges, 63 whole frames
+scope: screenshot nominal at 1 us/div, cursors 12 bits apart. Scope readout dX = 11.960 us -> 1003344 bit/s (edges from the waveform: 11.9553 us)
+scope: screenshot data at 0.5 us/div, cursors 12 bits apart. Scope readout dX = 2.980 us -> 4026846 bit/s (edges from the waveform: 2.9873 us)
+pcan: payload 0x55: spacing 102.3047 us (32 bytes), 166.0801 us (64 bytes), 121.2466 us (32 bytes, extended id) -> nominal 1003064, data 4014085 bit/s
+pcan: payload 0x33: spacing 102.3027 us (32 bytes), 166.0876 us (64 bytes), 121.2731 us (32 bytes, extended id) -> nominal 1001556, data 4013487 bit/s
+pcan: payload 0x66: spacing 102.3332 us (32 bytes), 166.0896 us (64 bytes), 121.2391 us (32 bytes, extended id) -> nominal 1004974, data 4015282 bit/s
+pcan: payload 0x5A: spacing 102.3102 us (32 bytes), 166.0691 us (64 bytes), 121.2691 us (32 bytes, extended id) -> nominal 1002164, data 4015125 bit/s
+pcan: payload 0x35: spacing 102.3402 us (32 bytes), 166.1021 us (64 bytes), 121.2561 us (32 bytes, extended id) -> nominal 1004443, data 4014935 bit/s
+pcan: payload 0x56: spacing 102.3292 us (32 bytes), 166.0841 us (64 bytes), 121.2406 us (32 bytes, extended id) -> nominal 1004682, data 4015376 bit/s
+board: PSR=0x1A000F LEC=7 ACT=1 EP=0 BO=0 ECR=0x0 TEC=0 REC=0 CEL=0
+nominal: scope 1003615.3 bit/s (+3615 ppm, 945 bits)   pcan 1003480.4 bit/s (+3480 ppm, spread 1305 ppm)
+data:    scope 4014498.3 bit/s (+3625 ppm, 16128 bits)   pcan 4014715.0 bit/s (+3679 ppm, spread 173 ppm)
+pcan error frames: 0
+
+== fd_1M_5M
+PCAN clock 80 MHz, nominal brp/tseg1/tseg2/sjw 1/63/16/16, data 1/11/4/4
+board: begin -> CAN_OK
+board: clock_hz=100000000
+board: NBTP=0x26004E13 DBTP=0x800D44 TDCR=0xF00 CCCR=0x1300
+board: nominal: brp=1 tseg1=79 tseg2=20 sjw=20 actual=1000000 err_ppm=0 sp_pm=800 tol_ppm=7812
+board: data: brp=1 tseg1=14 tseg2=5 sjw=5 actual=5000000 err_ppm=0 sp_pm=750 tol_ppm=9803
+scope: 3500000 points at 500 MSa/s, 11107 edges, 74 whole frames
+scope: screenshot nominal at 1 us/div, cursors 12 bits apart. Scope readout dX = 11.960 us -> 1003344 bit/s (edges from the waveform: 11.9570 us)
+scope: screenshot data at 0.5 us/div, cursors 14 bits apart. Scope readout dX = 2.790 us -> 5017921 bit/s (edges from the waveform: 2.7893 us)
+pcan: payload 0x55: spacing 87.6762 us (32 bytes), 138.6883 us (64 bytes), 106.5968 us (32 bytes, extended id) -> nominal 1004195, data 5018411 bit/s
+pcan: payload 0x33: spacing 87.6608 us (32 bytes), 138.6623 us (64 bytes), 106.5823 us (32 bytes, extended id) -> nominal 1004151, data 5019460 bit/s
+pcan: payload 0x66: spacing 87.6543 us (32 bytes), 138.6798 us (64 bytes), 106.5438 us (32 bytes, extended id) -> nominal 1005853, data 5017098 bit/s
+pcan: payload 0x5A: spacing 87.6753 us (32 bytes), 138.6758 us (64 bytes), 106.5866 us (32 bytes, extended id) -> nominal 1004693, data 5019559 bit/s
+pcan: payload 0x35: spacing 87.6618 us (32 bytes), 138.6658 us (64 bytes), 106.6063 us (32 bytes, extended id) -> nominal 1002931, data 5019214 bit/s
+pcan: payload 0x56: spacing 87.6613 us (32 bytes), 138.6742 us (64 bytes), 106.5963 us (32 bytes, extended id) -> nominal 1003435, data 5018344 bit/s
+board: PSR=0x16000F LEC=7 ACT=1 EP=0 BO=0 ECR=0x0 TEC=0 REC=0 CEL=0
+nominal: scope 1003815.1 bit/s (+3815 ppm, 1110 bits)   pcan 1004209.6 bit/s (+4210 ppm, spread 929 ppm)
+data:    scope 5019337.8 bit/s (+3868 ppm, 18796 bits)   pcan 5018680.9 bit/s (+3736 ppm, spread 170 ppm)
+pcan error frames: 0
+
+== fd_250k_3M
+PCAN clock 60 MHz, nominal brp/tseg1/tseg2/sjw 1/191/48/48, data 1/14/5/5
+board: begin -> CAN_OK
+board: clock_hz=48000000
+board: NBTP=0x4A009825 DBTP=0x800A33 TDCR=0xC00 CCCR=0x1300
+board: nominal: brp=1 tseg1=153 tseg2=38 sjw=38 actual=250000 err_ppm=0 sp_pm=802 tol_ppm=7729
+board: data: brp=1 tseg1=11 tseg2=4 sjw=4 actual=3000000 err_ppm=0 sp_pm=750 tol_ppm=9803
+scope: 3500000 points at 500 MSa/s, 4550 edges, 30 whole frames
+scope: screenshot nominal at 5 us/div, cursors 12 bits apart. Scope readout dX = 47.800 us -> 251046 bit/s (edges from the waveform: 47.8280 us)
+scope: screenshot data at 2 us/div, cursors 36 bits apart. Scope readout dX = 11.960 us -> 3010033 bit/s (edges from the waveform: 11.9532 us)
+pcan: payload 0x55: spacing 213.4922 us (32 bytes), 298.4972 us (64 bytes), 289.1771 us (32 bytes, extended id) -> nominal 251041, data 3011587 bit/s
+pcan: payload 0x33: spacing 213.5040 us (32 bytes), 298.4835 us (64 bytes), 289.1907 us (32 bytes, extended id) -> nominal 251035, data 3012492 bit/s
+pcan: payload 0x66: spacing 213.4022 us (32 bytes), 298.4920 us (64 bytes), 289.2042 us (32 bytes, extended id) -> nominal 250653, data 3008587 bit/s
+pcan: payload 0x5A: spacing 213.4685 us (32 bytes), 298.4730 us (64 bytes), 289.1747 us (32 bytes, extended id) -> nominal 250970, data 3011605 bit/s
+pcan: payload 0x35: spacing 213.4582 us (32 bytes), 298.4977 us (64 bytes), 289.1901 us (32 bytes, extended id) -> nominal 250885, data 3010365 bit/s
+pcan: payload 0x56: spacing 213.4822 us (32 bytes), 298.5388 us (64 bytes), 289.1881 us (32 bytes, extended id) -> nominal 250971, data 3009763 bit/s
+board: PSR=0x10000F LEC=7 ACT=1 EP=0 BO=0 ECR=0x0 TEC=0 REC=0 CEL=0
+nominal: scope 250904.0 bit/s (+3616 ppm, 450 bits)   pcan 250925.9 bit/s (+3704 ppm, spread 530 ppm)
+data:    scope 3010890.8 bit/s (+3630 ppm, 7560 bits)   pcan 3010733.2 bit/s (+3578 ppm, spread 436 ppm)
+pcan error frames: 0
+
+== summary (ppm = offset from the requested rate; +/- = spread between payloads)
+case           clock phase    requested  scope bit/s    ppm   pcan bit/s    ppm   +/-       frames err
+classic_125k    100M nominal     125000     125480.9  +3847     125460.5  +3684   142  24000/24000   0
+classic_250k    100M nominal     250000     250977.3  +3909     250937.2  +3749   106  24000/24000   0
+classic_500k    100M nominal     500000     502027.9  +4056     502057.8  +4116   257  24000/24000   0
+classic_1M      100M nominal    1000000    1003765.8  +3766    1003896.5  +3896   230  24000/24000   0
+fd_500k_2M      100M nominal     500000     501984.6  +3969     501733.0  +3466  1001  36000/36000   0
+                     data       2000000    2007767.7  +3884    2007799.5  +3900   404
+fd_1M_2M5       100M nominal    1000000    1003758.1  +3758    1002758.2  +2758   929  36000/36000   0
+                     data       2500000    2509483.1  +3793    2508982.8  +3593   319
+fd_1M_4M        100M nominal    1000000    1003615.3  +3615    1003480.4  +3480  1305  36000/36000   0
+                     data       4000000    4014498.3  +3625    4014715.0  +3679   173
+fd_1M_5M        100M nominal    1000000    1003815.1  +3815    1004209.6  +4210   929  36000/36000   0
+                     data       5000000    5019337.8  +3868    5018680.9  +3736   170
+fd_250k_3M       48M nominal     250000     250904.0  +3616     250925.9  +3704   530  36000/36000   0
+                     data       3000000    3010890.8  +3630    3010733.2  +3578   436
+
+== scope cursor readouts (as shown on the screenshots; cursor steps are 1/50 division)
+scope_classic_125k_nominal.png: 12 bits in 95.600 us = 125523 bit/s (+4184 ppm)
+scope_classic_250k_nominal.png: 12 bits in 47.800 us = 251046 bit/s (+4184 ppm)
+scope_classic_500k_nominal.png: 12 bits in 23.920 us = 501672 bit/s (+3344 ppm)
+scope_classic_1M_nominal.png: 12 bits in 11.960 us = 1003344 bit/s (+3344 ppm)
+scope_fd_500k_2M_nominal.png: 12 bits in 23.920 us = 501672 bit/s (+3344 ppm)
+scope_fd_500k_2M_data.png: 12 bits in 5.980 us = 2006689 bit/s (+3344 ppm)
+scope_fd_1M_2M5_nominal.png: 12 bits in 11.960 us = 1003344 bit/s (+3344 ppm)
+scope_fd_1M_2M5_data.png: 6 bits in 2.390 us = 2510460 bit/s (+4184 ppm)
+scope_fd_1M_4M_nominal.png: 12 bits in 11.960 us = 1003344 bit/s (+3344 ppm)
+scope_fd_1M_4M_data.png: 12 bits in 2.980 us = 4026846 bit/s (+6711 ppm)
+scope_fd_1M_5M_nominal.png: 12 bits in 11.960 us = 1003344 bit/s (+3344 ppm)
+scope_fd_1M_5M_data.png: 14 bits in 2.790 us = 5017921 bit/s (+3584 ppm)
+scope_fd_250k_3M_nominal.png: 12 bits in 47.800 us = 251046 bit/s (+4184 ppm)
+scope_fd_250k_3M_data.png: 36 bits in 11.960 us = 3010033 bit/s (+3344 ppm)
