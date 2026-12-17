@@ -171,11 +171,25 @@ the same register limits.
 
 ## Proof
 
-Everything in this section except the last part was measured on 2026-12-15
-on one CANBed M4 (USB powered, room temperature) with a PCAN-USB FD and a
-Siglent SDS1204X-E scope on a terminated bus. The scripts, the board
-sketch, the raw logs and the screenshots are in [proof/](proof/), so the
-run can be repeated.
+Everything in this section was measured on 2026-12-17 on one CANBed M4
+(USB powered, room temperature) with a PCAN-USB FD and a Siglent
+SDS1204X-E scope on a terminated bus. The scripts, the board sketch, the
+raw logs and the screenshots are in [proof/](proof/), so the run can be
+repeated.
+
+The board ran the library exactly as of commit
+`203cab444f4b9a9063d99f52ceede1b1f786ad56` ("Utilize PR2 code to make CAN
+timings accurate", on `master` of HOYS/CANBed_M4_Arduino_Lib). The library
+was exported from that commit with `git archive` into an empty folder, and
+the `can_timing_probe` sketch was built against that folder only:
+
+```
+git archive 203cab4 | tar -x -C lib203
+arduino-cli compile --fqbn Longan:samd:CANBED_M4 --library lib203 can_timing_probe
+```
+
+The board was flashed with that build and then ran all of the tests below,
+in the order they appear, from 08:40 to 09:56.
 
 ### What the board programs
 
@@ -217,37 +231,40 @@ instruments measured the bit rate independently.
 
 | Case | Clock | Requested | Scope bit/s | Offset | PCAN bit/s | Offset | Spread |
 |---|---|---|---|---|---|---|---|
-| Classic 125k | 100 MHz | 125,000 | 125,480.9 | +3847 | 125,460.5 | +3684 | 142 |
-| Classic 250k | 100 MHz | 250,000 | 250,977.3 | +3909 | 250,937.2 | +3749 | 106 |
-| Classic 500k | 100 MHz | 500,000 | 502,027.9 | +4056 | 502,057.8 | +4116 | 257 |
-| Classic 1M | 100 MHz | 1,000,000 | 1,003,765.8 | +3766 | 1,003,896.5 | +3896 | 230 |
-| FD 500k/2M, nominal | 100 MHz | 500,000 | 501,984.6 | +3969 | 501,733.0 | +3466 | 1001 |
-| FD 500k/2M, data | 100 MHz | 2,000,000 | 2,007,767.7 | +3884 | 2,007,799.5 | +3900 | 404 |
-| FD 1M/2.5M, nominal | 100 MHz | 1,000,000 | 1,003,758.1 | +3758 | 1,002,758.2 | +2758 | 929 |
-| FD 1M/2.5M, data | 100 MHz | 2,500,000 | 2,509,483.1 | +3793 | 2,508,982.8 | +3593 | 319 |
-| FD 1M/4M, nominal | 100 MHz | 1,000,000 | 1,003,615.3 | +3615 | 1,003,480.4 | +3480 | 1305 |
-| FD 1M/4M, data | 100 MHz | 4,000,000 | 4,014,498.3 | +3625 | 4,014,715.0 | +3679 | 173 |
-| FD 1M/5M, nominal | 100 MHz | 1,000,000 | 1,003,815.1 | +3815 | 1,004,209.6 | +4210 | 929 |
-| FD 1M/5M, data | 100 MHz | 5,000,000 | 5,019,337.8 | +3868 | 5,018,680.9 | +3736 | 170 |
-| FD 250k/3M, nominal | 48 MHz | 250,000 | 250,904.0 | +3616 | 250,925.9 | +3704 | 530 |
-| FD 250k/3M, data | 48 MHz | 3,000,000 | 3,010,890.8 | +3630 | 3,010,733.2 | +3578 | 436 |
+| Classic 125k | 100 MHz | 125,000 | 125,508.7 | +4070 | 125,523.5 | +4188 | 74 |
+| Classic 250k | 100 MHz | 250,000 | 251,078.2 | +4313 | 251,031.1 | +4124 | 138 |
+| Classic 500k | 100 MHz | 500,000 | 502,075.5 | +4151 | 502,123.3 | +4247 | 203 |
+| Classic 1M | 100 MHz | 1,000,000 | 1,004,219.6 | +4220 | 1,004,132.2 | +4132 | 463 |
+| FD 500k/2M, nominal | 100 MHz | 500,000 | 502,050.6 | +4101 | 502,362.6 | +4725 | 563 |
+| FD 500k/2M, data | 100 MHz | 2,000,000 | 2,008,049.1 | +4025 | 2,008,612.9 | +4306 | 295 |
+| FD 1M/2.5M, nominal | 100 MHz | 1,000,000 | 1,004,108.7 | +4109 | 1,004,857.3 | +4857 | 1073 |
+| FD 1M/2.5M, data | 100 MHz | 2,500,000 | 2,510,029.4 | +4012 | 2,510,758.3 | +4303 | 258 |
+| FD 1M/4M, nominal | 100 MHz | 1,000,000 | 1,004,489.7 | +4490 | 1,003,850.2 | +3850 | 448 |
+| FD 1M/4M, data | 100 MHz | 4,000,000 | 4,017,468.6 | +4367 | 4,017,554.4 | +4389 | 264 |
+| FD 1M/5M, nominal | 100 MHz | 1,000,000 | 1,004,374.7 | +4375 | 1,004,160.2 | +4160 | 475 |
+| FD 1M/5M, data | 100 MHz | 5,000,000 | 5,021,293.5 | +4259 | 5,020,965.7 | +4193 | 215 |
+| FD 250k/3M, nominal | 48 MHz | 250,000 | 251,028.4 | +4114 | 251,032.3 | +4129 | 435 |
+| FD 250k/3M, data | 48 MHz | 3,000,000 | 3,012,277.0 | +4092 | 3,012,519.5 | +4173 | 372 |
 
 How to read this:
 
-- Every rate is 3600 to 4100 ppm fast. That is the board's oscillator, the
-  same error we measured directly on the clock pin. Nothing in the table
-  is off by more than that, so the calculated timings add no error of
-  their own.
-- In each FD case the scope's nominal and data figures are within 90 ppm of
-  each other. They come from the same clock, so they should match, and
+- On the scope, every rate is 4000 to 4500 ppm fast. That is the board's
+  oscillator. On 2026-12-14 its 48 MHz clock measured +3600 ppm directly
+  on the clock pin, and on 2026-12-15 the same tests as here measured
+  +3600 to +4100 ppm. The crystal-less oscillator wanders by a few hundred
+  ppm from day to day. Nothing in the table is off by more than the
+  oscillator, so the calculated timings add no error of their own.
+- In each FD case the scope's nominal and data figures are within 130 ppm
+  of each other. They come from the same clock, so they should match, and
   they do.
 - The offset moves by a few hundred ppm from one case to the next. The run
-  took about five minutes and the oscillator drifts.
+  took about four minutes and the oscillator drifts.
 - The scope is the precise instrument here. The PCAN figure is a coarser,
   independent cross-check. It is weakest for the FD nominal rate, because
   only 19 bits separate the two frames being compared. It agrees with the
-  scope to within its own spread in every row but one (FD 1M/2.5M nominal,
-  1000 ppm apart against a spread of 929).
+  scope to within 750 ppm in every row. In 9 rows the difference is inside
+  the PCAN's own spread. In the other 5 it is a little outside: by 33 to
+  61 ppm in four of them, and by 192 ppm for FD 1M/4M nominal.
 
 Across the run the PCAN received 276,000 frames (24,000 per classic case,
 36,000 per FD case) and missed none. It reported no error frames, and the
@@ -266,7 +283,7 @@ about 0.3 %. It confirms the rate. The table above is what resolves the
 clock error.
 
 Classic 1 Mbit/s, start of frame. The cursors are 12 bits apart and the
-scope reads 11.96 us, which is 1,003,344 bit/s:
+scope reads 11.94 us, which is 1,005,025 bit/s:
 
 ![Classic 1M](proof/results/scope_classic_1M_nominal.png)
 
@@ -287,15 +304,15 @@ All 14 screenshots and their readouts:
 |---|---|---|---|
 | [scope_classic_125k_nominal.png](proof/results/scope_classic_125k_nominal.png) | 12 | 95.60 us | 125,523 |
 | [scope_classic_250k_nominal.png](proof/results/scope_classic_250k_nominal.png) | 12 | 47.80 us | 251,046 |
-| [scope_classic_500k_nominal.png](proof/results/scope_classic_500k_nominal.png) | 12 | 23.92 us | 501,672 |
-| [scope_classic_1M_nominal.png](proof/results/scope_classic_1M_nominal.png) | 12 | 11.96 us | 1,003,344 |
+| [scope_classic_500k_nominal.png](proof/results/scope_classic_500k_nominal.png) | 12 | 23.88 us | 502,513 |
+| [scope_classic_1M_nominal.png](proof/results/scope_classic_1M_nominal.png) | 12 | 11.94 us | 1,005,025 |
 | [scope_fd_500k_2M_nominal.png](proof/results/scope_fd_500k_2M_nominal.png) | 12 | 23.92 us | 501,672 |
 | [scope_fd_500k_2M_data.png](proof/results/scope_fd_500k_2M_data.png) | 12 | 5.98 us | 2,006,689 |
 | [scope_fd_1M_2M5_nominal.png](proof/results/scope_fd_1M_2M5_nominal.png) | 12 | 11.96 us | 1,003,344 |
 | [scope_fd_1M_2M5_data.png](proof/results/scope_fd_1M_2M5_data.png) | 6 | 2.39 us | 2,510,460 |
-| [scope_fd_1M_4M_nominal.png](proof/results/scope_fd_1M_4M_nominal.png) | 12 | 11.96 us | 1,003,344 |
-| [scope_fd_1M_4M_data.png](proof/results/scope_fd_1M_4M_data.png) | 12 | 2.98 us | 4,026,846 |
-| [scope_fd_1M_5M_nominal.png](proof/results/scope_fd_1M_5M_nominal.png) | 12 | 11.96 us | 1,003,344 |
+| [scope_fd_1M_4M_nominal.png](proof/results/scope_fd_1M_4M_nominal.png) | 12 | 11.94 us | 1,005,025 |
+| [scope_fd_1M_4M_data.png](proof/results/scope_fd_1M_4M_data.png) | 12 | 2.99 us | 4,013,378 |
+| [scope_fd_1M_5M_nominal.png](proof/results/scope_fd_1M_5M_nominal.png) | 12 | 11.94 us | 1,005,025 |
 | [scope_fd_1M_5M_data.png](proof/results/scope_fd_1M_5M_data.png) | 14 | 2.79 us | 5,017,921 |
 | [scope_fd_250k_3M_nominal.png](proof/results/scope_fd_250k_3M_nominal.png) | 12 | 47.80 us | 251,046 |
 | [scope_fd_250k_3M_data.png](proof/results/scope_fd_250k_3M_data.png) | 36 | 11.96 us | 3,010,033 |
@@ -310,12 +327,12 @@ and SJW rule as the board timing under test.
 | Board timing | Error-free with the PCAN set from | to | Outside that |
 |---|---|---|---|
 | This library | 1.54 % slow | 2.56 % fast | board goes bus-off, or the PCAN's frames are lost |
-| PR #2 (registers set to 4 / 149 / 50 / 3) | exact | 0.63 % fast | bus-off with the PCAN only 0.31 % slow |
+| PR #2 (registers set to 4 / 149 / 50 / 3) | exact | 0.95 % fast | bus-off with the PCAN only 0.31 % slow |
 
-The board's own clock is about 0.38 % fast, which is why both windows sit
-toward the fast side. Counting that in, this library tolerates the two
-clocks being about 2 % apart in either direction, and PR #2's values
-tolerate about 0.4 %.
+The board's own clock was about 0.42 % fast during this run, which is why
+both windows sit toward the fast side. Counting that in, this library
+tolerates the two clocks being about 2 % apart in either direction, and
+PR #2's values tolerate about 0.4 to 0.5 %.
 
 The window is wider than the 0.78 % the formula guarantees. Real frames
 have more edges to resynchronise on than the formula's worst case, and
@@ -325,15 +342,15 @@ the sweep as a comparison between the two schemes.
 Raw logs: [margin_new.txt](proof/results/margin_new.txt) and
 [margin_pr2.txt](proof/results/margin_pr2.txt).
 
-### Earlier runs: volume and soak
-
-These were run earlier on the same setup, before the proof kit existed, so
-their logs are not in the repo.
+### Volume and soak
 
 Volume: 500 frames from the board to the PCAN with every payload checked,
 and 10 frames back, at classic 125k and 1M and at FD 500k/2M, 1M/4M, 1M/5M
 and 250k/3M (64-byte frames with bit rate switching). All delivered, no
-errors. 100 bit/s and FD 1M/3.25M correctly return `CAN_FAIL`.
+errors. Raw log: [volume.txt](proof/results/volume.txt).
+
+FD 1M/3.25M and 1M/4.5M, which no CAN clock can produce, both return
+`CAN_FAIL`.
 
 Soak: both nodes transmitting at the same time at about 60 % bus load, so
 arbitration was exercised throughout. Each side checked every payload and
@@ -342,23 +359,24 @@ and receive overflow.
 
 | Run | Cases | Frames | Bus errors |
 |---|---|---|---|
-| 60 s each | All 15 classic rates (4096 bit/s to 1 Mbit/s) and all 17 supported FD pairs | 2,383,039 | 0 |
-| 5 min each | Classic 500k and 1M; FD 500k/2M, 1M/2.5M, 1M/4M, 1M/5M, 250k/3M | 5,705,209 | 0 |
+| 60 s each | All 15 classic rates (4096 bit/s to 1 Mbit/s) and all 17 supported FD pairs | 2,382,614 | 0 |
+| 5 min each | Classic 500k and 1M; FD 500k/2M, 1M/2.5M, 1M/4M, 1M/5M, 250k/3M | 5,704,441 | 0 |
 
-Every frame known to have reached the bus was received correctly in both
-directions.
+All 39 cases passed. Every frame that reached the bus was received
+correctly in both directions. There were no error frames, no controller
+errors, no bus-off and no receive overflow, and both error counters stayed
+at zero throughout.
 
-In the 5-minute run, 32 frames from the PCAN never arrived at the board.
-All 32 were frames the PCAN accepted from the PC but never transmitted:
-with the PCAN echoing what it actually sent, its sent and echoed counts
-differed by exactly the number missing at the board. That is at most about
-one frame in 23,000, only at the highest send rates, and it happens between
-the PC and the PCAN. It does not involve the board or the bit timing.
+21 frames from the PCAN never arrived at the board: 16 in the 60-second
+run (spread over 6 cases) and 5 in the 5-minute run (2 cases). None of
+them ever reached the bus. The PCAN echoes back every frame it actually
+transmits, and each missing sequence number is a gap in that echo: the
+PCAN accepted the frame from the PC but never sent it. The worst case was
+6 frames in 69,029 (classic 500k, 60 s), and it happens between the PC and
+the PCAN. It does not involve the board or the bit timing.
 
-In the 60-second run, 5 frames from the PCAN went missing across three FD
-cases. That was before echo tracking was added, so those 5 are not proven
-to be the same thing. They looked the same (no error frames, no controller
-errors, no overflow), and two of the three cases passed cleanly when rerun.
+Raw logs: [soak_60s.txt](proof/results/soak_60s.txt) and
+[soak_300s.txt](proof/results/soak_300s.txt).
 
 ### Not tested
 

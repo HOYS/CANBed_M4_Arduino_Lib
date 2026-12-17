@@ -1,0 +1,6 @@
+classic 125000: board sent=500 fails=0 | PCAN ok=500/500 unique=500 bad=0 err_frames=0 | board rx=10/10 CEL=0 TEC=0 REC=0
+classic 1000000: board sent=500 fails=0 | PCAN ok=500/500 unique=500 bad=0 err_frames=0 | board rx=10/10 CEL=0 TEC=0 REC=0
+fd 500000/2000000 len=64: board sent=500 fails=0 | PCAN ok=500/500 unique=500 bad=0 err_frames=0 brs=500 | board rx=10/10 CEL=0 TEC=0 REC=0
+fd 1000000/4000000 len=64: board sent=500 fails=0 | PCAN ok=500/500 unique=500 bad=0 err_frames=0 brs=500 | board rx=10/10 CEL=0 TEC=0 REC=0
+fd 1000000/5000000 len=64: board sent=500 fails=0 | PCAN ok=500/500 unique=500 bad=0 err_frames=0 brs=500 | board rx=10/10 CEL=0 TEC=0 REC=0
+fd 250000/3000000 len=64: board sent=500 fails=0 | PCAN ok=500/500 unique=500 bad=0 err_frames=0 brs=500 | board rx=10/10 CEL=0 TEC=0 REC=0

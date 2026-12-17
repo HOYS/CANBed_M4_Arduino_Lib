@@ -1,0 +1,25 @@
+7 cases x 300s, bus load ~60%, FD frames 64 bytes
+500000         PASS  clk=100.0MHz  board->PCAN ok=346421 lost=0 bad=0 | PCAN->board ok=344888 lost=0 bad=0 | err_frames=0 cel=0 lec=0 dlec=0 busoff=0 maxTEC=0 maxREC=0 fifo_lost=0 txfull=0 pcan_sent=344961 pcan_txerr=0 sched_skips=0 pcan=ACTIVE
+               PCAN echo confirmed=344960 echo_gaps=[]
+               PCAN 80MHz nom 1/127/32/32 data 2/29/10/10 worst 0ppm
+1000000        PASS  clk=100.0MHz  board->PCAN ok=692841 lost=0 bad=0 | PCAN->board ok=689719 lost=0 bad=0 | err_frames=0 cel=0 lec=0 dlec=0 busoff=0 maxTEC=0 maxREC=0 fifo_lost=0 txfull=0 pcan_sent=689883 pcan_txerr=0 sched_skips=0 pcan=ACTIVE
+               PCAN echo confirmed=689883 echo_gaps=[]
+               PCAN 80MHz nom 1/63/16/16 data 2/29/10/10 worst 0ppm
+FD 250k/3M     PASS  clk=48.0MHz  board->PCAN ok=261097 lost=0 bad=0 | PCAN->board ok=260029 lost=0 bad=0 | err_frames=0 cel=0 lec=0 dlec=0 busoff=0 maxTEC=0 maxREC=0 fifo_lost=0 txfull=0 pcan_sent=260079 pcan_txerr=0 sched_skips=0 pcan=ACTIVE
+               PCAN echo confirmed=260078 echo_gaps=[]
+               PCAN 60MHz nom 1/191/48/48 data 1/14/5/5 worst 0ppm
+FD 500k/2M     PASS  clk=100.0MHz  board->PCAN ok=231303 lost=0 bad=0 | PCAN->board ok=230366 lost=0 bad=0 | err_frames=0 cel=0 lec=0 dlec=0 busoff=0 maxTEC=0 maxREC=0 fifo_lost=0 txfull=0 pcan_sent=230409 pcan_txerr=0 sched_skips=0 pcan=ACTIVE
+               PCAN echo confirmed=230409 echo_gaps=[]
+               PCAN 80MHz nom 1/127/32/32 data 1/29/10/10 worst 0ppm
+FD 1000k/2.5M  PASS (2 dropped by PCAN before the bus)  clk=100.0MHz  board->PCAN ok=308325 lost=0 bad=0 | PCAN->board ok=306897 lost=0 bad=0 | err_frames=0 cel=0 lec=0 dlec=0 busoff=0 maxTEC=0 maxREC=0 fifo_lost=0 txfull=0 pcan_sent=306960 pcan_txerr=0 sched_skips=0 pcan=ACTIVE
+               PCAN echo confirmed=306957 echo_gaps=[(64995, 1), (36592, 1)]
+               board lost_seq=64995 count=1; lost_seq=36592 count=1
+               PCAN 80MHz nom 1/63/16/16 data 1/23/8/8 worst 0ppm
+FD 1000k/4M    PASS  clk=100.0MHz  board->PCAN ok=462963 lost=0 bad=0 | PCAN->board ok=460822 lost=0 bad=0 | err_frames=0 cel=0 lec=0 dlec=0 busoff=0 maxTEC=0 maxREC=0 fifo_lost=0 txfull=0 pcan_sent=460922 pcan_txerr=0 sched_skips=0 pcan=ACTIVE
+               PCAN echo confirmed=460922 echo_gaps=[]
+               PCAN 80MHz nom 1/63/16/16 data 1/14/5/5 worst 0ppm
+FD 1000k/5M    PASS (3 dropped by PCAN before the bus)  clk=100.0MHz  board->PCAN ok=555555 lost=0 bad=0 | PCAN->board ok=553215 lost=0 bad=0 | err_frames=0 cel=0 lec=0 dlec=0 busoff=0 maxTEC=0 maxREC=0 fifo_lost=0 txfull=0 pcan_sent=553340 pcan_txerr=0 sched_skips=0 pcan=ACTIVE
+               PCAN echo confirmed=553335 echo_gaps=[(56248, 1), (9290, 1), (38785, 1)]
+               board lost_seq=56248 count=1; lost_seq=9290 count=1; lost_seq=38785 count=1
+               PCAN 80MHz nom 1/63/16/16 data 1/11/4/4 worst 0ppm
+=== 7/7 passed
