@@ -1,6 +1,13 @@
 /*
-  CAN FD send example for CANbed M4
-  
+  CAN FD send example for CANbed M4: 500 kbit/s CAN FD, no bit rate switching
+
+  This sketch sends 64-byte CAN FD frames at a constant 500 kbit/s
+  (MCAN_MODE_EXT_LEN_CONST_RATE). The whole frame, data phase included,
+  goes at the nominal rate. CAN_500K_4M sets up a 4 Mbit/s data phase, but
+  this mode never switches to it. For FD frames with bit rate switching
+  (500 kbit/s arbitration, 4 Mbit/s data), use MCAN_MODE_EXT_LEN_DUAL_RATE
+  instead.
+
   begin_fd(uint8_t idmodeset, uint32_t speedset, enum mcan_can_mode canmode)
   
   @idmodeset:
@@ -55,6 +62,8 @@ void setup()
     while(!Serial);
     
     uint8_t ret;
+    // 500 kbit/s CAN FD without bit rate switching: constant-rate mode sends
+    // every bit at 500 kbit/s, so the 4M data rate of CAN_500K_4M is unused.
     ret = can.begin_fd(MCP_ANY, CAN_500K_4M, MCAN_MODE_EXT_LEN_CONST_RATE);
     if (ret == CAN_OK) 
     {

@@ -24,7 +24,61 @@ Bossa does not support SAME51, variant available here
 
 https://github.com/deezums/BOSSA
 
+Using the Library
+----------------
 
+```cpp
+#include <same51_can.h>
+
+SAME51_CAN can;
+
+void setup()
+{
+    uint8_t ret;
+    ret = can.begin(MCP_ANY, CAN_125KBPS, MCAN_MODE_CAN);
+    if (ret == CAN_OK) {
+        Serial.println("CAN Initialized Successfully!");
+    } else {
+        Serial.println("Error Initializing CAN...");
+    }
+}
+
+void loop()
+{
+    uint8_t ret;
+    uint32_t id;
+    uint8_t len;
+    uint8_t buf[8];
+    uint8_t i;
+
+    ret = can.readMsgBuf(&id, &len, buf);
+    if (ret == CAN_OK) {
+        Serial.print("Got a message from: ");
+        Serial.print(id);
+        Serial.print("  Length: ");
+        Serial.print(len);
+        Serial.print("  Data: ");
+        for (i = 0; i < len; i++) {
+            Serial.print(buf[i], HEX);
+        }
+        Serial.println("");
+    }
+}
+
+```
+
+Bit timing
+----------------
+
+Bit timing is calculated for whatever rate you ask for; there is no lookup
+table. `begin()` returns `CAN_FAIL` if the CAN clock can't produce the rate
+within 0.1 %.
+
+```cpp
+can.begin(MCP_ANY, CAN_500KBPS, MCAN_MODE_CAN);                  // classic CAN
+can.begin_fd(MCP_ANY, CAN_1000K_4M, MCAN_MODE_EXT_LEN_DUAL_RATE); // FD speed constant
+can.begin_fd(MCP_ANY, 1000000, 5000000, MCAN_MODE_EXT_LEN_DUAL_RATE); // any FD pair
+```
 
 License
 -----------------
